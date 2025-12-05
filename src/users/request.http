@@ -1,0 +1,21 @@
+@baseUrl = http://localhost:3000
+
+### Create a new user
+POST {{baseUrl}}/auth/signup
+Content-Type: application/json
+
+{
+  "email": "john-doe@test.com",
+  "password": "securepassword",
+  "test": "test /*removed by whitelist: true, validation pipe*/"
+}
+
+### Error - Create a new user
+POST {{baseUrl}}/auth/signup
+Content-Type: application/json
+
+{
+  "email": "john-doe",
+  "test": "test /*removed by whitelist: true, validation pipe*/"
+}
+
