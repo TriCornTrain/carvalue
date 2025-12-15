@@ -24,7 +24,7 @@ export class UsersService {
   async update(id: number, attrs: Partial<User>): Promise<User> {
     const user = await this.repo.findOneBy({ id });
     if (!user) {
-      throw new NotFoundException('User not found');
+      throw new NotFoundException(`User not found ${id}`);
     }
     Object.assign(user, attrs);
     return this.repo.save(user);
@@ -34,7 +34,7 @@ export class UsersService {
     const user = await this.repo.findOneBy({ id });
     // optional
     if (!user) {
-      throw new NotFoundException('User not found');
+      throw new NotFoundException(`User not found ${id}`);
     }
 
     return this.repo.remove(user);
