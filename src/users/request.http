@@ -10,6 +10,41 @@ Content-Type: application/json
   "test": "test /*removed by whitelist: true, validation pipe*/"
 }
 
+### Find a User with a given ID
+GET {{baseUrl}}/auth/3
+
+### Find all User with a given email
+GET {{baseUrl}}/auth?email=john-doe@test.com
+
+### Remove a User with a given ID
+DELETE {{baseUrl}}/auth/3
+
+### Update a User email with a given ID
+PATCH {{baseUrl}}/auth/2
+Content-Type: application/json
+
+{
+  "email": "aaa@aaa.com"
+}
+
+### Update a User password with a given ID
+PATCH {{baseUrl}}/auth/2
+Content-Type: application/json
+
+{
+  "password": "aaaaaa"
+}
+
+### Update a User email and password with a given ID
+PATCH {{baseUrl}}/auth/2
+Content-Type: application/json
+
+{
+  "email": "john-doe@test.com",
+  "password": "securepassword"
+}
+
+### ERRORS
 ### Error - Create a new user
 POST {{baseUrl}}/auth/signup
 Content-Type: application/json
@@ -17,5 +52,20 @@ Content-Type: application/json
 {
   "email": "john-doe",
   "test": "test /*removed by whitelist: true, validation pipe*/"
+}
+
+### Error - Find a User with a given ID
+GET {{baseUrl}}/auth/33333
+
+### Error - Remove a User with a given ID
+DELETE {{baseUrl}}/auth/33333
+
+### Error - Update a User email and password with a given ID
+PATCH {{baseUrl}}/auth/33333
+Content-Type: application/json
+
+{
+  "email": "john-doe@test.com",
+  "password": "securepassword"
 }
 
