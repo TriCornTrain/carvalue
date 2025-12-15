@@ -11,7 +11,7 @@ Content-Type: application/json
 }
 
 ### Find a User with a given ID
-GET {{baseUrl}}/auth/3
+GET {{baseUrl}}/auth/2
 
 ### Find all User with a given email
 GET {{baseUrl}}/auth?email=john-doe@test.com
